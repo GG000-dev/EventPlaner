@@ -20,22 +20,10 @@
 
     const Kalender = {
 
-
-        time: function() {
-            return new Date();
-        },
-
         year: function() {
             return new Date().getFullYear();
         },
 
-        Month: function() {
-            return new Date().getMonth();
-        },
-
-        Day: function() {
-            return new Date().getDay();
-        },
 
         generateKalender: function() {
             const kalender = document.getElementById("Kalender");
@@ -45,57 +33,34 @@
             const tr = document.createElement("tr");
 
 
-/*
-            for(let i = 0; i < 7; i++) {
-                var th = document.createElement("th");
-                th.innerText = new Date() + i;
-                tr.appendChild(th);
-            }
-            table.appendChild(tr);
-            kalender.appendChild(table);*/
-
 
             for(let i = 0; i < 365; i++) {
                 var th = document.createElement("th");
-                let date = new Date(new Date().getFullYear(), 0, 1 + i)
-                const formatter = Intl.DateTimeFormat('de-DE', {
-                    day: '2-digit',
-                    month: '2-digit',
-                    year: 'numeric',
-                });
-                currentKalender.set(formatter.format(date), date.getDay());
+                let date = new Date(new Date().getFullYear(), 0, 1 + i);
+                currentKalender.set(date, date.getDay());
+
             }
-            console.log(this.currentKalender);
 
+// Wenn das datum eines montags + 7 über das aktuelle datum geht, dann brechen wir nach dem ersten übersprung ab und wissen, dass es die aktuelle Woche ist.
+            for(const [key, value] of currentKalender) {
+                let simdate = new Date(key);
+                simdate.setDate(simdate.getDate() + 7);
 
-
-
-/*
-            let count = 0;
-            while(true) {
-                console.log("hier");
-                page_date = this.currentKalender[count];
-
-                if((this.day - page_date) >= 7){
-                    break;
-                }
-
-                if(this.day < page_date) {
-                    currentKalender[count++];
-                } else if(this.day > page_date) {
-                    currentKalender[count --];
-                }
-
-            }*/
-
-            let i = 0;
-            while(true) {
-                let monday = currentKalender[i++][1];
-                if(monday == "Monday" && this.day - 7 > page) {
+                if(value == 0 &&  simdate > new Date()) {
+                    console.log("Filter ja");
                     for(let i = 0; i < 7; i++) {
-                        th.innerText = page_date + i;
+                        console.log("in loop");
+                        var text = key + i;
+                        const formatter = Intl.DateTimeFormat('de-DE', {
+                            day: '2-digit',
+                            month: '2-digit',
+                            year: 'numeric',
+                        });
+                        //th.innerText = formatter.format(text);
+                        th.innerText = text;
                         tr.appendChild(th);
                     }
+                    console.log("letzer Montag: " + key);
                     break;
                 }
             }
