@@ -12,24 +12,106 @@
     </div>
 
 
-
+<button onclick="Kalender.generateKalender()">Generate Kalender</button>
 
 <script>
 
-
+    const currentKalender= new Map();
 
     const Kalender = {
-        currentKalender: {},
+
+
         time: function() {
             return new Date();
         },
 
-        generateKalender: function(count = 7) {
-            for(let i = 0; i < count; i++){
-                let Tage = this.time + count;
-                this.currentWeek[i] = Tage.getDay();
-            }
+        year: function() {
+            return new Date().getFullYear();
         },
+
+        Month: function() {
+            return new Date().getMonth();
+        },
+
+        Day: function() {
+            return new Date().getDay();
+        },
+
+        generateKalender: function() {
+            const kalender = document.getElementById("Kalender");
+            kalender.innerHTML = "";
+
+            const table = document.createElement("table");
+            const tr = document.createElement("tr");
+
+
+/*
+            for(let i = 0; i < 7; i++) {
+                var th = document.createElement("th");
+                th.innerText = new Date() + i;
+                tr.appendChild(th);
+            }
+            table.appendChild(tr);
+            kalender.appendChild(table);*/
+
+
+            for(let i = 0; i < 365; i++) {
+                var th = document.createElement("th");
+                let date = new Date(new Date().getFullYear(), 0, 1 + i)
+                const formatter = Intl.DateTimeFormat('de-DE', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                });
+                currentKalender.set(formatter.format(date), date.getDay());
+            }
+            console.log(this.currentKalender);
+
+
+
+
+/*
+            let count = 0;
+            while(true) {
+                console.log("hier");
+                page_date = this.currentKalender[count];
+
+                if((this.day - page_date) >= 7){
+                    break;
+                }
+
+                if(this.day < page_date) {
+                    currentKalender[count++];
+                } else if(this.day > page_date) {
+                    currentKalender[count --];
+                }
+
+            }*/
+
+            let i = 0;
+            while(true) {
+                let monday = currentKalender[i++][1];
+                if(monday == "Monday" && this.day - 7 > page) {
+                    for(let i = 0; i < 7; i++) {
+                        th.innerText = page_date + i;
+                        tr.appendChild(th);
+                    }
+                    break;
+                }
+            }
+
+
+/*
+            for(let i = 0; i< 7; i++) {
+                th.innerText = page_date + i;
+                tr.appendChild(th);
+            }
+            */
+
+            table.appendChild(tr);
+            kalender.appendChild(table);
+        },
+
         update: function(){
             var kalender = document.getElementById("Kalender");
             for(this.currentKalender in day){
