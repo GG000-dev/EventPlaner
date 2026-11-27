@@ -48,7 +48,7 @@
 
                 if(value == 0 &&  simdate > new Date()) {
                     console.log("Filter ja");
-                    for(let i = 0; i < 7; i++) {
+                    for(let i = 0; i <= 7; i++) {
                         console.log("in loop");
                         var text = key + i;
                         const formatter = Intl.DateTimeFormat('de-DE', {
@@ -56,7 +56,7 @@
                             month: '2-digit',
                             year: 'numeric',
                         });
-                        //th.innerText = formatter.format(text);
+                        th.innerText = formatter.format(text);
                         th.innerText = text;
                         tr.appendChild(th);
                     }
