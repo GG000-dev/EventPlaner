@@ -120,6 +120,15 @@
             }
         }
     }
+
+
+    ////////////////////////////////////////////////////////////
+
+    fetch('check.php').then(r => r.text()).then(user => {
+        if (!user) location.href = "index.html";
+    });
+
+
 </script>
 </body>
 </html>
